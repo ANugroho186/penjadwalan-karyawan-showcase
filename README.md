@@ -142,7 +142,7 @@ Semua data yang terlihat di screenshot adalah data contoh (fiktif).
 | --- | --- | --- |
 | **Sistem penjadwalan berbasis algoritma**: PBO-HGLSA, NSGA-II, baseline Random, job queue dan monitoring optimasi, kebutuhan pekerja per lokasi, konfigurasi parameter dan batasan, matriks jadwal, export Excel | Tugas Akhir (Skripsi) | Saya |
 | **Sistem presensi**: API presensi dengan validasi GPS, face recognition, pengajuan dan persetujuan izin/cuti, rekap presensi | Tugas magang | Saya |
-| **Modul sistem informasi lainnya**: akuntansi, inventory, penjualan, mutasi gudang, retur, company profile, hak akses | Project magang | Tim magang |
+| **Modul sistem informasi lainnya**: mobile presensi, akuntansi, inventory, penjualan, mutasi gudang, retur, company profile, hak akses | Project magang | Tim magang |
 
 Migration dan seeder data contoh untuk sistem penjadwalan dan presensi juga saya buat.
 
@@ -163,14 +163,6 @@ php artisan queue:work --memory=512   # jalankan di terminal terpisah, wajib unt
 ```
 
 Akun demo hasil seeder: username `Budi Santoso`, password `password`. **Ganti password ini sebelum dipakai di server produksi.**
-
-Face recognition (opsional): letakkan file model `final_hybrid_model.h5` di folder `python_api/` (file model tidak disertakan di repositori), lalu jalankan:
-
-```bash
-cd python_api
-pip install flask tensorflow joblib numpy scikit-learn
-python app.py                   # http://127.0.0.1:5000
-```
 
 ---
 
