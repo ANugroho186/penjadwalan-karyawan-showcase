@@ -151,8 +151,13 @@ Semua data yang terlihat di screenshot adalah data contoh (fiktif).
 | Bagian | Konteks pengerjaan | Dikembangkan oleh |
 | --- | --- | --- |
 | **Sistem penjadwalan berbasis algoritma**: PBO-HGLSA, NSGA-II, baseline Random, job queue dan monitoring optimasi, kebutuhan pekerja per lokasi, konfigurasi parameter dan batasan, matriks jadwal, export Excel | Tugas Akhir (Skripsi) | Saya |
+<<<<<<< HEAD
 | **Sistem presensi**: API presensi dengan validasi GPS, pengajuan dan persetujuan izin/cuti, rekap presensi | Tugas magang | Saya |
 | **Modul sistem informasi lainnya**: akuntansi, inventory, penjualan, mutasi gudang, retur, company profile, hak akses | Project magang | Tim magang |
+=======
+| **Sistem presensi**: API presensi dengan validasi GPS, face recognition, pengajuan dan persetujuan izin/cuti, rekap presensi | Tugas magang | Saya |
+| **Modul sistem informasi lainnya**: mobile presensi, akuntansi, inventory, penjualan, mutasi gudang, retur, company profile, hak akses | Project magang | Tim magang |
+>>>>>>> 74b82d6b8260159ec04a9ea4697f59e932466ba1
 
 Migration dan seeder data contoh untuk sistem penjadwalan dan presensi juga saya buat.
 
