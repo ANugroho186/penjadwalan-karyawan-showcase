@@ -5,8 +5,9 @@ Hak Cipta (c) 2025-2026 NUGROHO AGUNG WIBISONO dan PT. Asfak Jaya Construction.
 Seluruh hak dilindungi.
 
 1. Perangkat lunak ini, termasuk kode sumber, algoritma, desain basis data,
-   file model, dan dokumentasinya ("Perangkat Lunak"), adalah milik pemegang
-   hak cipta di atas.
+   dan dokumentasinya ("Perangkat Lunak"), adalah milik pemegang hak cipta
+   di atas. Aplikasi mobile presensi dan layanan face recognition adalah
+   project terpisah milik pengembangnya dan bukan bagian dari Perangkat Lunak ini.
 
 2. Tanpa izin tertulis dari pemegang hak cipta, siapa pun DILARANG:
    a. menyalin, mengunduh untuk digunakan, atau menggandakan Perangkat Lunak,
@@ -42,4 +43,6 @@ sublicensed, or used for commercial or operational purposes without prior
 written permission from the copyright holders. Public documentation and
 screenshots may be viewed for reference and portfolio review only. Use of the
 software is granted solely under a separate written license agreement.
+The mobile attendance app and the face recognition service are separate
+projects owned by their developer and are not part of this software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

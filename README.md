@@ -1,6 +1,6 @@
 # Sistem Penjadwalan Shift & Presensi Karyawan
 
-Aplikasi web untuk menyusun jadwal shift karyawan proyek konstruksi secara otomatis dengan **optimasi multi-objektif**, lengkap dengan presensi berbasis lokasi dan face recognition.
+Aplikasi web untuk menyusun jadwal shift karyawan proyek konstruksi secara otomatis dengan **optimasi multi-objektif**, lengkap dengan presensi berbasis lokasi (GPS).
 
 Sistem ini terdiri dari dua bagian utama dengan konteks pengerjaan yang berbeda:
 - **Sistem presensi**: dikembangkan sebagai tugas saat magang di PT. Asfak Jaya Construction.
@@ -16,6 +16,7 @@ Keduanya dibangun dengan Laravel 12. Rincian pembagiannya ada di [Peran Saya](#p
 
 - [Fitur Utama](#fitur-utama)
 - [Algoritma Optimasi](#algoritma-optimasi)
+- [Publikasi](#publikasi)
 - [Arsitektur](#arsitektur)
 - [Teknologi](#teknologi)
 - [Screenshot](#screenshot)
@@ -42,7 +43,7 @@ Keduanya dibangun dengan Laravel 12. Rincian pembagiannya ada di [Peran Saya](#p
 
 **Presensi**
 - API presensi untuk aplikasi mobile dengan validasi lokasi GPS (maksimal 100 m dari kantor, dihitung dengan rumus Haversine).
-- Face recognition melalui layanan Python (Flask + TensorFlow).
+- Endpoint integrasi face recognition. Fitur ini hanya berfungsi jika sistem digabungkan dengan project aplikasi mobile dan layanan face recognition milik rekan pengembang (lihat [Peran Saya](#peran-saya)).
 - Pengajuan dan persetujuan izin, sakit, dan cuti, serta rekap presensi.
 
 **Dashboard**
@@ -82,17 +83,27 @@ NSGA-II dipakai sebagai pembanding dengan fungsi objektif dan batasan yang sama,
 
 ---
 
+## Publikasi
+
+Metode dan hasil pengujian skripsi ini diterbitkan sebagai artikel jurnal:
+
+> Wibisono, N. A., & Gunawan, W. (2026). Employee Shift Scheduling Optimization Using the Pareto-Based Optimization HGLSA (PBO-HGLSA) Method. *Scientific Journal of Informatics*, 13(4), 915–936. https://doi.org/10.15294/sji.v13i4.65833
+
+Ringkasan hasil: pada satu skenario bulanan dengan 75 karyawan (10 dari data perusahaan dan 65 dibangkitkan acak) dan sepuluh kali pengujian independen, PBO-HGLSA menghasilkan rata-rata F1 (keadilan beban kerja), F2 (kekurangan tenaga kerja), dan total penalti yang lebih rendah daripada NSGA-II, masing-masing 4,45%, 0,82%, dan 0,34%. Selisih tersebut belum signifikan secara statistik (uji Mann-Whitney U, p ≥ 0,16), dan waktu komputasinya 116,75% lebih lama.
+
+---
+
 ## Arsitektur
 
 ```mermaid
 flowchart LR
     U[Admin / HR<br/>browser] --> W[Laravel 12<br/>web app]
-    M[Aplikasi mobile<br/>presensi] -->|REST API| W
+    M[Aplikasi mobile presensi<br/>project terpisah] -->|REST API| W
     W --> DB[(MySQL)]
     W -->|dispatch job| Q[Queue worker<br/>database driver]
     Q --> O[Optimizer<br/>PBO-HGLSA / NSGA-II / Random]
     O --> DB
-    W -->|HTTP| P[Python API<br/>Flask + TensorFlow<br/>face recognition]
+    W -.->|opsional| P[Layanan face recognition<br/>project terpisah]
 ```
 
 ---
@@ -106,7 +117,6 @@ flowchart LR
 | Frontend | Blade, Bootstrap (SB Admin 2), jQuery, DataTables, Chart.js, SweetAlert2 |
 | Laporan | PhpSpreadsheet (XLSX), DomPDF |
 | Hak akses | spatie/laravel-permission |
-| Face recognition | Python, Flask, TensorFlow/Keras, scikit-learn |
 
 ---
 
@@ -141,16 +151,18 @@ Semua data yang terlihat di screenshot adalah data contoh (fiktif).
 | Bagian | Konteks pengerjaan | Dikembangkan oleh |
 | --- | --- | --- |
 | **Sistem penjadwalan berbasis algoritma**: PBO-HGLSA, NSGA-II, baseline Random, job queue dan monitoring optimasi, kebutuhan pekerja per lokasi, konfigurasi parameter dan batasan, matriks jadwal, export Excel | Tugas Akhir (Skripsi) | Saya |
-| **Sistem presensi**: API presensi dengan validasi GPS, face recognition, pengajuan dan persetujuan izin/cuti, rekap presensi | Tugas magang | Saya |
+| **Sistem presensi**: API presensi dengan validasi GPS, pengajuan dan persetujuan izin/cuti, rekap presensi | Tugas magang | Saya |
 | **Modul sistem informasi lainnya**: akuntansi, inventory, penjualan, mutasi gudang, retur, company profile, hak akses | Project magang | Tim magang |
 
 Migration dan seeder data contoh untuk sistem penjadwalan dan presensi juga saya buat.
+
+Aplikasi mobile presensi dan layanan face recognition adalah project terpisah milik rekan pengembang aplikasi mobile, dan seluruh hak atas keduanya ada pada pengembangnya. Fitur face recognition hanya tersedia jika sistem ini digabungkan dengan project tersebut, sehingga tidak termasuk dalam lisensi repositori ini.
 
 ---
 
 ## Instalasi (Pemegang Lisensi)
 
-Kebutuhan: PHP 8.2+ (ekstensi `gd`, `zip`, `fileinfo`, `mbstring`, `pdo_mysql`), Composer 2, MySQL. Python 3 hanya diperlukan untuk face recognition.
+Kebutuhan: PHP 8.2+ (ekstensi `gd`, `zip`, `fileinfo`, `mbstring`, `pdo_mysql`), Composer 2, MySQL.
 
 ```bash
 cp .env.example .env            # Windows: copy .env.example .env
@@ -164,21 +176,13 @@ php artisan queue:work --memory=512   # jalankan di terminal terpisah, wajib unt
 
 Akun demo hasil seeder: username `Budi Santoso`, password `password`. **Ganti password ini sebelum dipakai di server produksi.**
 
-Face recognition (opsional): letakkan file model `final_hybrid_model.h5` di folder `python_api/` (file model tidak disertakan di repositori), lalu jalankan:
-
-```bash
-cd python_api
-pip install flask tensorflow joblib numpy scikit-learn
-python app.py                   # http://127.0.0.1:5000
-```
-
 ---
 
 ## Akses & Lisensi
 
 Hak cipta dilindungi. Lihat file [LICENSE](LICENSE).
 
-Kode sumber lengkap, file model, dan lisensi penggunaan hanya tersedia melalui perjanjian tertulis. Untuk demo, akses kode, atau pembelian lisensi, hubungi:
+Kode sumber lengkap dan lisensi penggunaan hanya tersedia melalui perjanjian tertulis. Untuk demo, akses kode, atau pembelian lisensi, hubungi:
 
 - GitHub: [@ANugroho186](https://github.com/ANugroho186)
 - Email: nugroho.a.wibisono@gmail.com
